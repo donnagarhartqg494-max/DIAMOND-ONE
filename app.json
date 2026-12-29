@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "DIAMOND ONE",
+    "slug": "diamond-one",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "scheme": "diamondone",
+    "ios": { "supportsTablet": true, "bundleIdentifier": "com.diamondstudios.diamondone" },
+    "android": { "package": "com.diamondstudios.diamondone", "adaptiveIcon": { "backgroundColor": "#05090F" } }
+  }
+}
