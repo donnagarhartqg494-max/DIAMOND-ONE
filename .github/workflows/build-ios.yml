@@ -24,7 +24,7 @@ jobs:
         with:
           node-version: 20
       - name: Install dependencies
-        run: npm ci
+        run: npm install --no-audit --no-fund
       - name: Generate iOS native project
         run: npx expo prebuild --platform ios --non-interactive
       - name: Build unsigned iOS app
