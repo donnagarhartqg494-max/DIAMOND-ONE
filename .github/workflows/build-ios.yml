@@ -26,7 +26,7 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
       - name: Generate iOS native project
-        run: npx expo prebuild --platform ios --non-interactive
+        run: CI=1 npx expo prebuild --platform ios
       - name: Build unsigned iOS app
         run: |
           set -o pipefail
@@ -35,14 +35,17 @@ jobs:
             echo "Xcode workspace was not generated."
             exit 1
           fi
-          SCHEME=$(xcodebuild -list -json -workspace "$WORKSPACE" | /usr/bin/python3 -c 'import json,sys; d=json.load(sys.stdin); print(d["workspace"]["schemes"][0])')
-          echo "Building scheme: $SCHEME"
-          xcodebuild -workspace "$WORKSPACE" -scheme "$SCHEME" -configuration Release -sdk iphoneos -derivedDataPath build/DerivedData CODE_SIGNING_ALLOWED=NO build
+          echo "Available Xcode schemes:"
+          xcodebuild -list -workspace "$WORKSPACE"
+          SCHEME="DIAMONDONE"
+          echo "Building app scheme: $SCHEME"
+          xcodebuild -workspace "$WORKSPACE" -scheme "$SCHEME" -configuration Release -destination 'generic/platform=iOS' -derivedDataPath build/DerivedData CODE_SIGNING_ALLOWED=NO build
       - name: Package IPA for Feather signing
         run: |
           APP=$(find build/DerivedData/Build/Products/Release-iphoneos -maxdepth 1 -name '*.app' -print -quit)
           if [ -z "$APP" ]; then
-            echo "Built .app was not found."
+            echo "Built .app was not found. Contents of Release-iphoneos:"
+            ls -la build/DerivedData/Build/Products/Release-iphoneos || true
             exit 1
           fi
           mkdir -p package/Payload
